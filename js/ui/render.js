@@ -20,9 +20,11 @@ const reduceMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
 ).matches;
 
+const backgroundImage = new Image();
+backgroundImage.src = "assets/background.png";
+
 export function render(ctx, game, time) {
   drawSky(ctx);
-  drawClouds(ctx, reduceMotion ? 0 : time);
   drawPipes(ctx, game.pipes);
   drawGround(ctx, game.groundOffset);
   drawBird(ctx, game.bird, game.state === "ready" ? time : null);
@@ -30,12 +32,19 @@ export function render(ctx, game, time) {
 }
 
 function drawSky(ctx) {
-  const sky = ctx.createLinearGradient(0, 0, 0, FLOOR_Y);
-  sky.addColorStop(0, "#4ec0ca");
-  sky.addColorStop(1, "#d6f2e6");
-  ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, WIDTH, FLOOR_Y);
+    if (backgroundImage.complete && backgroundImage.naturalWidth > 0) {
+        ctx.drawImage(backgroundImage, 0, 0, WIDTH, HEIGHT);
+        return;
+    }
+
+    const sky = ctx.createLinearGradient(0, 0, 0, FLOOR_Y);
+    sky.addColorStop(0, "#4ec0ca");
+    sky.addColorStop(1, "#d6f2e6");
+
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, WIDTH, FLOOR_Y);
 }
+
 
 function drawClouds(ctx, time) {
   const span = WIDTH + 140;
