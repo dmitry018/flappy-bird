@@ -16,10 +16,6 @@ const CLOUDS = [
   { x: 90, y: 265, scale: 0.7 },
 ];
 
-const reduceMotion = window.matchMedia(
-  "(prefers-reduced-motion: reduce)"
-).matches;
-
 const backgroundImage = new Image();
 backgroundImage.src = "assets/background.png";
 
@@ -46,27 +42,6 @@ function drawSky(ctx) {
 
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, WIDTH, FLOOR_Y);
-}
-
-
-function drawClouds(ctx, time) {
-  const span = WIDTH + 140;
-  ctx.save();
-  ctx.globalAlpha = 0.8;
-  ctx.fillStyle = "#ffffff";
-
-  for (const cloud of CLOUDS) {
-    const drift = (cloud.x - time * 0.015 * cloud.scale) % span;
-    const x = ((drift + span) % span) - 60;
-    const r = 18 * cloud.scale;
-
-    blob(ctx, x, cloud.y, r);
-    blob(ctx, x + r * 0.9, cloud.y + r * 0.25, r * 0.75);
-    blob(ctx, x - r * 0.9, cloud.y + r * 0.25, r * 0.7);
-    blob(ctx, x, cloud.y - r * 0.45, r * 0.65);
-  }
-
-  ctx.restore();
 }
 
 function blob(ctx, x, y, r) {
