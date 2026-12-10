@@ -24,7 +24,7 @@ const backgroundImage = new Image();
 backgroundImage.src = "assets/background.png";
 
 const birdImage = new Image();
-birdImage.src = "assets/Flying-poni.png";
+birdImage.src = "assets/Flying-Poni.png";
 
 export function render(ctx, game, time) {
   drawSky(ctx);
