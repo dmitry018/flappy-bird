@@ -23,6 +23,9 @@ const reduceMotion = window.matchMedia(
 const backgroundImage = new Image();
 backgroundImage.src = "assets/background.png";
 
+const birdImage = new Image();
+birdImage.src = "assets/Flying-poni.png";
+
 export function render(ctx, game, time) {
   drawSky(ctx);
   drawPipes(ctx, game.pipes);
@@ -124,56 +127,38 @@ function drawGround(ctx, offset) {
   ctx.stroke();
 }
 
+
 function drawBird(ctx, bird, readyTime) {
-  const bob = readyTime === null ? 0 : Math.sin(readyTime / 250) * 6;
-  const angle =
-    readyTime === null
-      ? Math.max(-0.5, Math.min(1.2, bird.vy * 0.07))
-      : 0;
+    const bob = readyTime === null
+        ? 0
+        : Math.sin(readyTime / 250) * 6;
 
-  ctx.save();
-  ctx.translate(bird.x, bird.y + bob);
-  ctx.rotate(angle);
+    const angle = readyTime === null
+        ? Math.max(-0.5, Math.min(1.2, bird.vy * 0.07))
+        : 0;
 
-  ctx.beginPath();
-  ctx.arc(0, 0, BIRD_RADIUS, 0, Math.PI * 2);
-  ctx.fillStyle = "#ffd93b";
-  ctx.fill();
-  ctx.lineWidth = 2;
-  ctx.strokeStyle = "#e0a800";
-  ctx.stroke();
+    ctx.save();
 
-  ctx.beginPath();
-  ctx.ellipse(-4, 3, 7, 5, -0.2, 0, Math.PI * 2);
-  ctx.fillStyle = "#f5c518";
-  ctx.fill();
-  ctx.strokeStyle = "#e0a800";
-  ctx.stroke();
+    ctx.translate(bird.x, bird.y + bob);
+    ctx.rotate(angle);
 
-  ctx.beginPath();
-  ctx.arc(5, -5, 5, 0, Math.PI * 2);
-  ctx.fillStyle = "#ffffff";
-  ctx.fill();
-  ctx.strokeStyle = "#d9d9d9";
-  ctx.stroke();
+    if (birdImage.complete && birdImage.naturalWidth > 0) {
+        ctx.drawImage(
+            birdImage,
+            -20,
+            -16,
+            40,
+            32
+        );
+    } else {
+        ctx.beginPath();
+        ctx.arc(0, 0, BIRD_RADIUS, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffd93b";
+        ctx.fill();
+    }
 
-  ctx.beginPath();
-  ctx.arc(6.5, -5, 2.4, 0, Math.PI * 2);
-  ctx.fillStyle = "#1d1d1d";
-  ctx.fill();
-
-  ctx.beginPath();
-  ctx.moveTo(9, 1);
-  ctx.lineTo(22, 5);
-  ctx.lineTo(9, 9);
-  ctx.closePath();
-  ctx.fillStyle = "#f28c28";
-  ctx.fill();
-  ctx.strokeStyle = "#c96a10";
-  ctx.stroke();
-
-  ctx.restore();
-}
+    ctx.restore();
+  }
 
 function drawScore(ctx, score, state) {
   if (state === "ready") return;
