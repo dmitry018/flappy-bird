@@ -1,1 +1,1 @@
-flappy-bird browser game
+flying fallen star browser game
