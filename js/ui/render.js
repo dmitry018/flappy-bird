@@ -145,10 +145,10 @@ function drawBird(ctx, bird, readyTime) {
     if (birdImage.complete && birdImage.naturalWidth > 0) {
         ctx.drawImage(
             birdImage,
+            -25,
             -20,
-            -16,
-            40,
-            32
+            50,
+            40
         );
     } else {
         ctx.beginPath();
