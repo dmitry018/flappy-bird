@@ -1,20 +1,35 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flappy Bird</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Класична гра Flappy Bird у браузері">
+  <meta name="theme-color" content="#1e3c72">
+  <title>Flappy Bird</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <main class="game">
+    <header class="game__header">
+      <h1>Flappy Bird</h1>
+      <div class="scores">
+        <div class="score-box">Рахунок <span id="score" aria-live="polite">0</span></div>
+        <div class="score-box">Рекорд <span id="best">0</span></div>
+      </div>
+    </header>
 
-    <h1>Flappy Bird</h1>
-
-    <div class="game-container">
-        <canvas id="game" width="400" height="600"></canvas>
+    <div class="canvas-wrap">
+      <canvas id="game" width="400" height="600" aria-label="Ігрове поле"></canvas>
+      <div id="overlay" class="overlay">
+        <p id="overlay-text">Натисни, щоб почати</p>
+        <button id="overlay-btn" type="button">Грати</button>
+      </div>
     </div>
 
-    <script src="script.js"></script>
+    <p class="hint">Пробіл, клік або тап — змах крил. Пролітай між трубами.</p>
+  </main>
+
+  <noscript>Для гри потрібен увімкнений JavaScript.</noscript>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
