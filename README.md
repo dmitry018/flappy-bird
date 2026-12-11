@@ -1,1 +1,7 @@
-flying fallenstar browser game
+# Браузерна гра Flying Fallenstar
+
+## Запуск
+
+```
+npx serve
+```
