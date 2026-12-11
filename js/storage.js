@@ -1,4 +1,5 @@
 const BEST_KEY = "flappy:best";
+const MUTED_KEY = "flappy:muted";
 
 function read(key) {
   try {
@@ -21,4 +22,12 @@ export function loadBest() {
 
 export function saveBest(value) {
   write(BEST_KEY, value);
+}
+
+export function loadMuted() {
+  return read(MUTED_KEY) === true;
+}
+
+export function saveMuted(value) {
+  write(MUTED_KEY, Boolean(value));
 }
